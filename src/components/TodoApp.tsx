@@ -95,7 +95,7 @@ export default function TodoApp() {
     const categoryId = newCategoryId ? Number(newCategoryId) : null;
     const { error } = await supabase
       .from('todos')
-      .insert({ title, category_id: categoryId });
+      .insert({ title, category_id: categoryId, user_id: user?.id });
 
     if (error) {
       setAddError(error.message);
@@ -103,26 +103,31 @@ export default function TodoApp() {
     }
     setNewTitle('');
     setNewCategoryId('');
+    await refresh();
   };
 
   const toggleTodo = async (todo: TodoWithCategory) => {
-    await supabase.from('todos').update({ is_done: !todo.is_done }).eq('id', todo.id);
+    const { error } = await supabase.from('todos').update({ is_done: !todo.is_done }).eq('id', todo.id);
+    if (!error) await refresh();
   };
 
   const deleteTodo = async (id: string) => {
-    await supabase.from('todos').delete().eq('id', id);
+    const { error } = await supabase.from('todos').delete().eq('id', id);
+    if (!error) await refresh();
   };
 
   const bulkComplete = async (done: boolean) => {
     const ids = filteredTodos.map((t) => t.id);
     if (ids.length === 0) return;
-    await supabase.from('todos').update({ is_done: done }).in('id', ids);
+    const { error } = await supabase.from('todos').update({ is_done: done }).in('id', ids);
+    if (!error) await refresh();
   };
 
   const bulkDeleteDone = async () => {
     const doneIds = filteredTodos.filter((t) => t.is_done).map((t) => t.id);
     if (doneIds.length === 0) return;
-    await supabase.from('todos').delete().in('id', doneIds);
+    const { error } = await supabase.from('todos').delete().in('id', doneIds);
+    if (!error) await refresh();
   };
 
   const resetFilters = () => {
