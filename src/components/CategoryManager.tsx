@@ -39,43 +39,43 @@ export default function CategoryManager({ categories, todos, onCategoriesChange 
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <div className="flex gap-2">
         <input
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
           placeholder="새 카테고리 이름"
-          className="flex-1 px-3 py-2 bg-slate-800/50 border border-white/10 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition-colors"
+          className="flex-1 rounded-lg border border-[#d9d4cc] bg-white px-3 py-2 text-sm text-[#191919] placeholder-[#756f67] shadow-sm focus:border-[#2f6754] focus:outline-none"
         />
         <button
           onClick={handleAdd}
-          className="px-3 py-2 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors flex items-center gap-1 text-sm font-medium"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#191919] bg-[#191919] px-3 py-2 text-sm font-semibold text-white transition-colors hover:opacity-90"
         >
           <Plus className="w-4 h-4" />
           추가
         </button>
       </div>
-      {error && <p className="text-xs text-rose-400">{error}</p>}
+      {error && <p className="text-xs text-[#a54b43]">{error}</p>}
       <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
         {categories.length === 0 && (
-          <p className="text-xs text-slate-500 text-center py-2">카테고리가 없습니다</p>
+          <p className="rounded-[16px] border border-[#d9d4cc] bg-[#f7f5f1] p-3 text-center text-xs text-[#756f67]">카테고리가 없습니다</p>
         )}
         {categories.map((cat) => (
           <div
             key={cat.id}
-            className="flex items-center justify-between px-3 py-2 bg-slate-800/40 rounded-lg group hover:bg-slate-800/70 transition-colors"
+            className="flex items-center justify-between rounded-[16px] border border-[#d9d4cc] bg-white/90 px-3 py-2 shadow-[0_12px_24px_rgba(31,29,25,0.06)] transition-colors hover:border-[#aaa39a]"
           >
             <div className="flex items-center gap-2 min-w-0">
-              <Tag className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-              <span className="text-sm text-slate-200 truncate">{cat.name}</span>
-              <span className="text-xs text-slate-500 bg-slate-700/50 px-1.5 py-0.5 rounded shrink-0">
+              <Tag className="w-3.5 h-3.5 text-[#756f67] shrink-0" />
+              <span className="truncate text-sm text-[#191919]">{cat.name}</span>
+              <span className="rounded-full bg-[#f0ede7] px-2 py-0.5 text-xs font-semibold text-[#5f574f]">
                 {countFor(cat.id)}
               </span>
             </div>
             <button
               onClick={() => handleDelete(cat.id)}
-              className="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-rose-400 transition-all"
+              className="text-[#756f67] transition-colors hover:text-[#a54b43]"
             >
               <Trash2 className="w-4 h-4" />
             </button>

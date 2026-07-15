@@ -150,68 +150,64 @@ export default function TodoApp() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-        <RefreshCw className="w-8 h-8 text-emerald-400 animate-spin" />
+      <div className="min-h-screen bg-[#f7f5f1] flex items-center justify-center">
+        <RefreshCw className="w-8 h-8 text-[#2f6754] animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100">
-      {/* Header */}
-      <header className="border-b border-white/5 bg-slate-900/80 backdrop-blur sticky top-0 z-10">
-        <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div className="min-h-screen bg-[#f7f5f1] text-[#191919]">
+      <header className="sticky top-0 z-10 border-b border-[#d9d4cc] bg-[#f7f5f1]/90 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
-              <Check className="w-5 h-5 text-white" strokeWidth={3} />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2f6754]">
+              <Check className="h-5 w-5 text-white" strokeWidth={3} />
             </div>
-            <h1 className="text-lg font-bold">Todo Flow</h1>
+            <h1 className="font-['Cormorant_Garamond'] text-lg font-semibold tracking-[0.08em]">Todo Flow</h1>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-xs text-slate-400 hidden sm:inline">{user?.email}</span>
+            <span className="hidden text-xs text-[#756f67] sm:inline">{user?.email}</span>
             <button
               onClick={signOut}
-              className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-rose-400 transition-colors"
+              className="flex items-center gap-1.5 text-sm text-[#756f67] transition-colors hover:text-[#a54b43]"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="h-4 w-4" />
               <span className="hidden sm:inline">로그아웃</span>
             </button>
           </div>
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-6 space-y-5">
-        {/* Stats */}
+      <main className="mx-auto max-w-5xl space-y-5 px-4 py-6">
         <StatsBar todos={todos} allTodos={todos} />
 
-        {/* Progress bar */}
-        <div className="bg-slate-800/40 border border-white/5 rounded-xl p-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-slate-300">진행률</span>
-            <span className="text-sm text-emerald-400 font-semibold">{rate}%</span>
+        <div className="rounded-[20px] border border-[#d9d4cc] bg-white/90 p-4 shadow-[0_16px_40px_rgba(31,29,25,0.07)]">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-sm font-medium text-[#756f67]">진행률</span>
+            <span className="text-sm font-semibold text-[#2f6754]">{rate}%</span>
           </div>
-          <div className="h-2.5 bg-slate-700/50 rounded-full overflow-hidden">
+          <div className="h-2.5 overflow-hidden rounded-full bg-[#f0ede7]">
             <div
-              className="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-500 ease-out"
+              className="h-full rounded-full bg-[#2f6754] transition-all duration-500 ease-out"
               style={{ width: `${rate}%` }}
             />
           </div>
         </div>
 
-        {/* Add todo */}
-        <div className="bg-slate-800/40 border border-white/5 rounded-xl p-4 space-y-3">
+        <div className="space-y-3 rounded-[20px] border border-[#d9d4cc] bg-[#f0ede7] p-4 shadow-[0_16px_40px_rgba(31,29,25,0.07)]">
           <div className="flex flex-col sm:flex-row gap-2">
             <input
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
               placeholder="새 할 일을 입력하세요"
-              className="flex-1 px-3 py-2.5 bg-slate-900/50 border border-white/10 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition-colors"
+              className="flex-1 rounded-lg border border-[#d9d4cc] bg-white px-3 py-2.5 text-sm text-[#191919] placeholder-[#756f67] shadow-sm transition-colors focus:border-[#2f6754] focus:outline-none"
             />
             <select
               value={newCategoryId}
               onChange={(e) => setNewCategoryId(e.target.value)}
-              className="px-3 py-2.5 bg-slate-900/50 border border-white/10 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-emerald-400 transition-colors"
+              className="rounded-lg border border-[#d9d4cc] bg-white px-3 py-2.5 text-sm text-[#191919] shadow-sm transition-colors focus:border-[#2f6754] focus:outline-none"
             >
               <option value="">카테고리 없음</option>
               {categories.map((c) => (
@@ -220,17 +216,16 @@ export default function TodoApp() {
             </select>
             <button
               onClick={handleAdd}
-              className="px-4 py-2.5 bg-emerald-500 text-white rounded-lg font-medium text-sm hover:bg-emerald-600 transition-colors flex items-center justify-center gap-1"
+              className="flex items-center justify-center gap-1 rounded-lg border border-[#191919] bg-[#191919] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:opacity-90"
             >
               <Plus className="w-4 h-4" />
               추가
             </button>
           </div>
-          {addError && <p className="text-xs text-rose-400">{addError}</p>}
+          {addError && <p className="text-xs text-[#a54b43]">{addError}</p>}
         </div>
 
-        {/* Controls */}
-        <div className="bg-slate-800/40 border border-white/5 rounded-xl p-4 space-y-3">
+        <div className="rounded-[20px] border border-[#d9d4cc] bg-white/90 p-4 shadow-[0_16px_40px_rgba(31,29,25,0.07)] space-y-3">
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
@@ -238,13 +233,13 @@ export default function TodoApp() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="할 일 검색..."
-                className="w-full pl-10 pr-3 py-2 bg-slate-900/50 border border-white/10 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition-colors"
+                className="w-full rounded-lg border border-[#d9d4cc] bg-white py-2 pl-10 pr-3 text-sm text-[#191919] placeholder-[#756f67] shadow-sm transition-colors focus:border-[#2f6754] focus:outline-none"
               />
             </div>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-              className="px-3 py-2 bg-slate-900/50 border border-white/10 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-emerald-400 transition-colors"
+              className="rounded-lg border border-[#d9d4cc] bg-white px-3 py-2 text-sm text-[#191919] shadow-sm transition-colors focus:border-[#2f6754] focus:outline-none"
             >
               <option value="all">전체</option>
               <option value="done">완료</option>
@@ -253,7 +248,7 @@ export default function TodoApp() {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="px-3 py-2 bg-slate-900/50 border border-white/10 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-emerald-400 transition-colors"
+              className="rounded-lg border border-[#d9d4cc] bg-white px-3 py-2 text-sm text-[#191919] shadow-sm transition-colors focus:border-[#2f6754] focus:outline-none"
             >
               <option value="all">모든 카테고리</option>
               <option value="none">카테고리 없음</option>
@@ -264,7 +259,7 @@ export default function TodoApp() {
             <select
               value={sortKey}
               onChange={(e) => setSortKey(e.target.value as SortKey)}
-              className="px-3 py-2 bg-slate-900/50 border border-white/10 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-emerald-400 transition-colors"
+              className="rounded-lg border border-[#d9d4cc] bg-white px-3 py-2 text-sm text-[#191919] shadow-sm transition-colors focus:border-[#2f6754] focus:outline-none"
             >
               <option value="newest">최신순</option>
               <option value="oldest">오래된순</option>
@@ -274,29 +269,29 @@ export default function TodoApp() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <button onClick={refresh} className="flex items-center gap-1 px-3 py-1.5 text-xs bg-slate-700/40 hover:bg-slate-700/70 rounded-lg text-slate-300 transition-colors">
+            <button onClick={refresh} className="flex items-center gap-1 rounded-lg border border-[#d9d4cc] bg-[#f7f5f1] px-3 py-1.5 text-xs text-[#191919] transition-colors hover:bg-[#f0ede7]">
               <RefreshCw className="w-3.5 h-3.5" /> 새로고침
             </button>
-            <button onClick={resetFilters} className="flex items-center gap-1 px-3 py-1.5 text-xs bg-slate-700/40 hover:bg-slate-700/70 rounded-lg text-slate-300 transition-colors">
+            <button onClick={resetFilters} className="flex items-center gap-1 rounded-lg border border-[#d9d4cc] bg-[#f7f5f1] px-3 py-1.5 text-xs text-[#191919] transition-colors hover:bg-[#f0ede7]">
               <RotateCcw className="w-3.5 h-3.5" /> 필터 초기화
             </button>
-            <button onClick={() => setShowCalendar((s) => !s)} className={`flex items-center gap-1 px-3 py-1.5 text-xs rounded-lg transition-colors ${showCalendar ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-700/40 hover:bg-slate-700/70 text-slate-300'}`}>
+            <button onClick={() => setShowCalendar((s) => !s)} className={`flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs transition-colors ${showCalendar ? 'bg-[#2f6754] text-white' : 'border border-[#d9d4cc] bg-[#f7f5f1] text-[#191919] hover:bg-[#f0ede7]'}`}>
               <CalendarDays className="w-3.5 h-3.5" /> 달력
             </button>
-            <button onClick={handleExport} className="flex items-center gap-1 px-3 py-1.5 text-xs bg-slate-700/40 hover:bg-slate-700/70 rounded-lg text-slate-300 transition-colors">
+            <button onClick={handleExport} className="flex items-center gap-1 rounded-lg border border-[#d9d4cc] bg-[#f7f5f1] px-3 py-1.5 text-xs text-[#191919] transition-colors hover:bg-[#f0ede7]">
               <Download className="w-3.5 h-3.5" /> CSV 내보내기
             </button>
           </div>
 
           {/* Bulk actions */}
-          <div className="flex flex-wrap gap-2 pt-1 border-t border-white/5">
-            <button onClick={() => bulkComplete(true)} className="flex items-center gap-1 px-3 py-1.5 text-xs bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 rounded-lg transition-colors">
+          <div className="flex flex-wrap gap-2 border-t border-[#d9d4cc] pt-1">
+            <button onClick={() => bulkComplete(true)} className="flex items-center gap-1 rounded-lg bg-[#e7f1ec] px-3 py-1.5 text-xs text-[#234c3e] transition-colors hover:bg-[#dcebe2]">
               <CheckCheck className="w-3.5 h-3.5" /> 보이는 항목 모두 완료
             </button>
-            <button onClick={() => bulkComplete(false)} className="flex items-center gap-1 px-3 py-1.5 text-xs bg-slate-700/40 hover:bg-slate-700/70 text-slate-300 rounded-lg transition-colors">
+            <button onClick={() => bulkComplete(false)} className="flex items-center gap-1 rounded-lg border border-[#d9d4cc] bg-[#f7f5f1] px-3 py-1.5 text-xs text-[#191919] transition-colors hover:bg-[#f0ede7]">
               <Square className="w-3.5 h-3.5" /> 모두 완료 해제
             </button>
-            <button onClick={bulkDeleteDone} className="flex items-center gap-1 px-3 py-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 rounded-lg transition-colors">
+            <button onClick={bulkDeleteDone} className="flex items-center gap-1 rounded-lg bg-[#f8e8e6] px-3 py-1.5 text-xs text-[#833931] transition-colors hover:bg-[#f2ddd8]">
               <XCircle className="w-3.5 h-3.5" /> 완료 항목 일괄 삭제
             </button>
           </div>
@@ -306,10 +301,10 @@ export default function TodoApp() {
         {showCalendar && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <CalendarView todos={todos} selectedDate={selectedDate} onSelectDate={setSelectedDate} />
-            <div className="bg-slate-800/40 border border-white/5 rounded-xl p-4">
+            <div className="rounded-[20px] border border-[#d9d4cc] bg-white/90 p-4 shadow-[0_16px_40px_rgba(31,29,25,0.07)]">
               <div className="flex items-center gap-2 mb-3">
-                <SlidersHorizontal className="w-4 h-4 text-slate-400" />
-                <h3 className="text-sm font-semibold text-white">카테고리 관리</h3>
+                <SlidersHorizontal className="w-4 h-4 text-[#756f67]" />
+                <h3 className="text-sm font-semibold text-[#191919]">카테고리 관리</h3>
               </div>
               <CategoryManager categories={categories} todos={todos} onCategoriesChange={refresh} />
             </div>
@@ -318,10 +313,10 @@ export default function TodoApp() {
 
         {/* Always-visible category manager when calendar hidden */}
         {!showCalendar && (
-          <div className="bg-slate-800/40 border border-white/5 rounded-xl p-4">
-            <div className="flex items-center gap-2 mb-3">
-              <SlidersHorizontal className="w-4 h-4 text-slate-400" />
-              <h3 className="text-sm font-semibold text-white">카테고리 관리</h3>
+          <div className="rounded-[20px] border border-[#d9d4cc] bg-white/90 p-4 shadow-[0_16px_40px_rgba(31,29,25,0.07)]">
+            <div className="mb-3 flex items-center gap-2">
+              <SlidersHorizontal className="w-4 h-4 text-[#756f67]" />
+              <h3 className="text-sm font-semibold text-[#191919]">카테고리 관리</h3>
             </div>
             <CategoryManager categories={categories} todos={todos} onCategoriesChange={refresh} />
           </div>
@@ -329,49 +324,49 @@ export default function TodoApp() {
 
         {/* Date stats */}
         {dateStats && (
-          <div className="flex items-center gap-4 text-xs text-slate-400 bg-amber-500/5 border border-amber-500/10 rounded-lg px-4 py-2.5">
-            <span className="font-medium text-amber-400">{selectedDate}</span>
+          <div className="flex items-center gap-4 rounded-lg border border-[#d9d4cc] bg-[#f7f5f1] px-4 py-2.5 text-xs text-[#756f67]">
+            <span className="font-medium text-[#2f6754]">{selectedDate}</span>
             <span>전체 {dateStats.total}</span>
-            <span className="text-emerald-400">완료 {dateStats.done}</span>
-            <span className="text-slate-300">미완료 {dateStats.undone}</span>
+            <span className="text-[#2f6754]">완료 {dateStats.done}</span>
+            <span className="text-[#191919]">미완료 {dateStats.undone}</span>
           </div>
         )}
 
         {/* Todo list */}
         <div className="space-y-2">
           {filteredTodos.length === 0 ? (
-            <div className="text-center py-12 text-slate-500">
-              <ListTodo className="w-10 h-10 mx-auto mb-2 opacity-50" />
+            <div className="rounded-[20px] border border-[#d9d4cc] bg-white/90 py-12 text-center text-[#756f67] shadow-[0_16px_40px_rgba(31,29,25,0.07)]">
+              <ListTodo className="mx-auto mb-2 h-10 w-10 opacity-50" />
               <p className="text-sm">표시할 할 일이 없습니다</p>
             </div>
           ) : (
             filteredTodos.map((todo) => (
               <div
                 key={todo.id}
-                className="group flex items-center gap-3 bg-slate-800/40 border border-white/5 rounded-xl px-4 py-3 hover:border-white/10 transition-colors"
+                className="group flex items-center gap-3 rounded-[20px] border border-[#d9d4cc] bg-white/90 px-4 py-3 shadow-[0_16px_40px_rgba(31,29,25,0.07)] transition-colors hover:border-[#aaa39a]"
               >
                 <button
                   onClick={() => toggleTodo(todo)}
-                  className={`shrink-0 w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-all ${
                     todo.is_done
-                      ? 'bg-emerald-500 border-emerald-500'
-                      : 'border-slate-600 hover:border-emerald-400'
+                      ? 'border-[#2f6754] bg-[#2f6754]'
+                      : 'border-[#191919] hover:border-[#2f6754]'
                   }`}
                 >
                   {todo.is_done && <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />}
                 </button>
                 <div className="flex-1 min-w-0">
-                  <p className={`text-sm transition-all ${todo.is_done ? 'line-through text-slate-500' : 'text-slate-100'}`}>
+                  <p className={`text-sm transition-all ${todo.is_done ? 'line-through text-[#756f67]' : 'text-[#191919]'}`}>
                     {todo.title}
                   </p>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs text-slate-500">
+                  <div className="mt-0.5 flex items-center gap-2">
+                    <span className="text-xs text-[#756f67]">
                       {new Date(todo.created_at).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </span>
-                    <span className={`text-xs px-1.5 py-0.5 rounded ${
+                    <span className={`rounded px-1.5 py-0.5 text-xs ${
                       todo.category
-                        ? 'bg-slate-700/50 text-slate-300'
-                        : 'bg-slate-800 text-slate-500'
+                        ? 'bg-[#f0ede7] text-[#5f574f]'
+                        : 'bg-[#faf8f5] text-[#756f67]'
                     }`}>
                       {todo.category?.name ?? '카테고리 없음'}
                     </span>
@@ -379,7 +374,7 @@ export default function TodoApp() {
                 </div>
                 <button
                   onClick={() => deleteTodo(todo.id)}
-                  className="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-rose-400 transition-all shrink-0"
+                  className="shrink-0 text-[#756f67] opacity-0 transition-all hover:text-[#a54b43] group-hover:opacity-100"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>

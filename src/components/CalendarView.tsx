@@ -62,22 +62,22 @@ export default function CalendarView({ todos, selectedDate, onSelectDate }: Prop
   };
 
   return (
-    <div className="bg-slate-800/40 border border-white/5 rounded-xl p-4">
+    <div className="rounded-[20px] border border-[#d9d4cc] bg-white/90 p-4 shadow-[0_16px_40px_rgba(31,29,25,0.07)]">
       <div className="flex items-center justify-between mb-4">
-        <button onClick={prevMonth} className="p-1.5 rounded-lg hover:bg-slate-700/50 text-slate-400 hover:text-white transition-colors">
+        <button onClick={prevMonth} className="rounded-lg border border-[#d9d4cc] bg-[#f7f5f1] p-1.5 text-[#191919] transition-colors hover:bg-[#f0ede7]">
           <ChevronLeft className="w-4 h-4" />
         </button>
-        <h3 className="text-sm font-semibold text-white">
+        <h3 className="text-sm font-semibold text-[#191919]">
           {viewYear}년 {MONTHS[viewMonth]}
         </h3>
-        <button onClick={nextMonth} className="p-1.5 rounded-lg hover:bg-slate-700/50 text-slate-400 hover:text-white transition-colors">
+        <button onClick={nextMonth} className="rounded-lg border border-[#d9d4cc] bg-[#f7f5f1] p-1.5 text-[#191919] transition-colors hover:bg-[#f0ede7]">
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
 
       <div className="grid grid-cols-7 gap-1 mb-1">
         {WEEKDAYS.map((w) => (
-          <div key={w} className="text-center text-xs font-medium text-slate-500 py-1">{w}</div>
+          <div key={w} className="text-center text-xs font-medium text-[#756f67] py-1">{w}</div>
         ))}
       </div>
 
@@ -95,19 +95,19 @@ export default function CalendarView({ todos, selectedDate, onSelectDate }: Prop
             <button
               key={dateStr}
               onClick={() => onSelectDate(isSelected ? null : dateStr)}
-              className={`relative aspect-square rounded-lg text-xs flex flex-col items-center justify-center transition-all ${
+              className={`relative aspect-square rounded-lg border border-transparent text-xs flex flex-col items-center justify-center transition-all ${
                 isSelected
                   ? 'bg-emerald-500 text-white font-bold shadow-lg shadow-emerald-500/30'
                   : allDone
-                  ? 'bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
+                  ? 'bg-emerald-500/15 text-[#2f6754] hover:bg-emerald-500/25'
                   : hasSome
-                  ? 'bg-slate-700/40 text-slate-200 hover:bg-slate-700/70'
-                  : 'text-slate-500 hover:bg-slate-700/30'
+                  ? 'bg-[#f7f5f1] text-[#191919] hover:bg-[#e7ede8]'
+                  : 'bg-white text-[#756f67] hover:bg-[#f0ede7]'
               } ${isToday && !isSelected ? 'ring-1 ring-emerald-400/50' : ''}`}
             >
               <span>{day}</span>
               {hasSome && !isSelected && (
-                <span className={`absolute bottom-1 w-1 h-1 rounded-full ${allDone ? 'bg-emerald-400' : 'bg-slate-500'}`} />
+                <span className={`absolute bottom-1 w-1 h-1 rounded-full ${allDone ? 'bg-emerald-400' : 'bg-[#756f67]'}`} />
               )}
             </button>
           );
@@ -116,10 +116,10 @@ export default function CalendarView({ todos, selectedDate, onSelectDate }: Prop
 
       {selectedDate && (
         <div className="mt-3 flex items-center justify-between">
-          <span className="text-xs text-slate-400">선택: {selectedDate}</span>
+          <span className="text-xs text-[#756f67]">선택: {selectedDate}</span>
           <button
             onClick={() => onSelectDate(null)}
-            className="text-xs text-emerald-400 hover:text-emerald-300"
+            className="text-xs text-[#2f6754] hover:text-[#1e4d35]"
           >
             날짜 해제
           </button>

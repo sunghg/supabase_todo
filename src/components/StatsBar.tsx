@@ -30,33 +30,33 @@ export default function StatsBar({ todos, allTodos }: Props) {
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-      <div className="bg-slate-800/40 border border-white/5 rounded-xl p-4">
-        <div className="flex items-center gap-2 text-slate-400 mb-1">
+      <div className="rounded-[20px] border border-[#d9d4cc] bg-white/90 p-4 shadow-[0_16px_40px_rgba(31,29,25,0.07)]">
+        <div className="flex items-center gap-2 text-[#756f67] mb-1">
           <Circle className="w-4 h-4" />
           <span className="text-xs font-medium">전체</span>
         </div>
-        <p className="text-2xl font-bold text-white">{total}</p>
+        <p className="text-2xl font-bold text-[#191919]">{total}</p>
       </div>
-      <div className="bg-slate-800/40 border border-white/5 rounded-xl p-4">
-        <div className="flex items-center gap-2 text-slate-400 mb-1">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+      <div className="rounded-[20px] border border-[#d9d4cc] bg-white/90 p-4 shadow-[0_16px_40px_rgba(31,29,25,0.07)]">
+        <div className="flex items-center gap-2 text-[#756f67] mb-1">
+          <CheckCircle2 className="w-4 h-4 text-[#2f6754]" />
           <span className="text-xs font-medium">완료</span>
         </div>
-        <p className="text-2xl font-bold text-emerald-400">{done}</p>
+        <p className="text-2xl font-bold text-[#2f6754]">{done}</p>
       </div>
-      <div className="bg-slate-800/40 border border-white/5 rounded-xl p-4">
-        <div className="flex items-center gap-2 text-slate-400 mb-1">
-          <TrendingUp className="w-4 h-4 text-teal-400" />
+      <div className="rounded-[20px] border border-[#d9d4cc] bg-white/90 p-4 shadow-[0_16px_40px_rgba(31,29,25,0.07)]">
+        <div className="flex items-center gap-2 text-[#756f67] mb-1">
+          <TrendingUp className="w-4 h-4 text-[#2f6754]" />
           <span className="text-xs font-medium">완료율</span>
         </div>
-        <p className="text-2xl font-bold text-teal-400">{rate}%</p>
+        <p className="text-2xl font-bold text-[#2f6754]">{rate}%</p>
       </div>
-      <div className="bg-slate-800/40 border border-white/5 rounded-xl p-4">
-        <div className="flex items-center gap-2 text-slate-400 mb-1">
-          <CalendarCheck className="w-4 h-4 text-amber-400" />
+      <div className="rounded-[20px] border border-[#d9d4cc] bg-white/90 p-4 shadow-[0_16px_40px_rgba(31,29,25,0.07)]">
+        <div className="flex items-center gap-2 text-[#756f67] mb-1">
+          <CalendarCheck className="w-4 h-4 text-[#d2991b]" />
           <span className="text-xs font-medium">완료한 날</span>
         </div>
-        <p className="text-2xl font-bold text-amber-400">{fullyCompletedDates}</p>
+        <p className="text-2xl font-bold text-[#d2991b]">{fullyCompletedDates}</p>
       </div>
     </div>
   );
