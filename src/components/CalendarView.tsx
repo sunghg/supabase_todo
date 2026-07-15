@@ -1,0 +1,130 @@
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import type { TodoWithCategory } from '../lib/supabase';
+
+type Props = {
+  todos: TodoWithCategory[];
+  selectedDate: string | null;
+  onSelectDate: (date: string | null) => void;
+};
+
+const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+const MONTHS = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+
+function pad(n: number) {
+  return String(n).padStart(2, '0');
+}
+
+function toDateStr(d: Date) {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+export default function CalendarView({ todos, selectedDate, onSelectDate }: Props) {
+  const today = new Date();
+  const [viewYear, setViewYear] = useState(today.getFullYear());
+  const [viewMonth, setViewMonth] = useState(today.getMonth());
+
+  const firstDay = new Date(viewYear, viewMonth, 1);
+  const lastDay = new Date(viewYear, viewMonth + 1, 0);
+  const startWeekday = firstDay.getDay();
+  const daysInMonth = lastDay.getDate();
+  const todayStr = toDateStr(today);
+
+  // Group todos by date
+  const byDate = new Map<string, { total: number; done: number }>();
+  for (const t of todos) {
+    const d = t.created_at.slice(0, 10);
+    const entry = byDate.get(d) ?? { total: 0, done: 0 };
+    entry.total++;
+    if (t.is_done) entry.done++;
+    byDate.set(d, entry);
+  }
+
+  const cells: (number | null)[] = [];
+  for (let i = 0; i < startWeekday; i++) cells.push(null);
+  for (let d = 1; d <= daysInMonth; d++) cells.push(d);
+
+  const prevMonth = () => {
+    if (viewMonth === 0) {
+      setViewYear((y) => y - 1);
+      setViewMonth(11);
+    } else {
+      setViewMonth((m) => m - 1);
+    }
+  };
+  const nextMonth = () => {
+    if (viewMonth === 11) {
+      setViewYear((y) => y + 1);
+      setViewMonth(0);
+    } else {
+      setViewMonth((m) => m + 1);
+    }
+  };
+
+  return (
+    <div className="bg-slate-800/40 border border-white/5 rounded-xl p-4">
+      <div className="flex items-center justify-between mb-4">
+        <button onClick={prevMonth} className="p-1.5 rounded-lg hover:bg-slate-700/50 text-slate-400 hover:text-white transition-colors">
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+        <h3 className="text-sm font-semibold text-white">
+          {viewYear}년 {MONTHS[viewMonth]}
+        </h3>
+        <button onClick={nextMonth} className="p-1.5 rounded-lg hover:bg-slate-700/50 text-slate-400 hover:text-white transition-colors">
+          <ChevronRight className="w-4 h-4" />
+        </button>
+      </div>
+
+      <div className="grid grid-cols-7 gap-1 mb-1">
+        {WEEKDAYS.map((w) => (
+          <div key={w} className="text-center text-xs font-medium text-slate-500 py-1">{w}</div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-7 gap-1">
+        {cells.map((day, i) => {
+          if (day === null) return <div key={`e${i}`} />;
+          const dateStr = `${viewYear}-${pad(viewMonth + 1)}-${pad(day)}`;
+          const info = byDate.get(dateStr);
+          const isToday = dateStr === todayStr;
+          const isSelected = dateStr === selectedDate;
+          const allDone = info && info.total > 0 && info.total === info.done;
+          const hasSome = info && info.total > 0;
+
+          return (
+            <button
+              key={dateStr}
+              onClick={() => onSelectDate(isSelected ? null : dateStr)}
+              className={`relative aspect-square rounded-lg text-xs flex flex-col items-center justify-center transition-all ${
+                isSelected
+                  ? 'bg-emerald-500 text-white font-bold shadow-lg shadow-emerald-500/30'
+                  : allDone
+                  ? 'bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
+                  : hasSome
+                  ? 'bg-slate-700/40 text-slate-200 hover:bg-slate-700/70'
+                  : 'text-slate-500 hover:bg-slate-700/30'
+              } ${isToday && !isSelected ? 'ring-1 ring-emerald-400/50' : ''}`}
+            >
+              <span>{day}</span>
+              {hasSome && !isSelected && (
+                <span className={`absolute bottom-1 w-1 h-1 rounded-full ${allDone ? 'bg-emerald-400' : 'bg-slate-500'}`} />
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {selectedDate && (
+        <div className="mt-3 flex items-center justify-between">
+          <span className="text-xs text-slate-400">선택: {selectedDate}</span>
+          <button
+            onClick={() => onSelectDate(null)}
+            className="text-xs text-emerald-400 hover:text-emerald-300"
+          >
+            날짜 해제
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
